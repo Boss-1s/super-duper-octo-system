@@ -39,8 +39,8 @@ jobs:
           VSCODE_SERVER_TOKEN: ${{ secrets.vs_token }}
         with:
           # Keep this pointing to your PUBLIC repo so GITHUB_TOKEN can push/pull the image
-          imageName: ghcr.io/Boss-1s/Eag-Server-Paper/devcontainer
-          cacheFrom: ghcr.io/Boss-1s/Eag-Server-Paper/devcontainer:latest
+          imageName: ghcr.io/boss-1s/eag-server-paper/devcontainer
+          cacheFrom: ghcr.io/boss-1s/eag-server-paper/devcontainer:latest
           push: always
           runCmd: |
             echo "=== Downloading VS Code CLI ==="
