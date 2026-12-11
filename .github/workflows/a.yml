@@ -71,3 +71,18 @@ jobs:
               --name "super-duper-octo-sys" || true
             
             echo "Terminating server gracefully"
+
+            echo "=== Auto-saving uncommitted changes to dev ==="
+            git config --global user.name "GitHub Actions Auto-Save"
+            git config --global user.email "actions@github.com"
+            git config --global commit.gpgsign false
+  
+            git add -A
+            if ! git diff-index --quiet HEAD --; then
+              git commit --no-gpg-sign -m "chore: auto-save session changes [skip ci]"
+              AUTH_HEADER=$(printf "x-access-token:%s" "$GITHUB_TOKEN" | base64 -w 0)
+              git -c http.extraheader="AUTHORIZATION: basic $AUTH_HEADER" push origin HEAD:dev
+              echo "Changes pushed successfully!"
+            else
+              echo "No uncommitted changes to save."
+            fi
