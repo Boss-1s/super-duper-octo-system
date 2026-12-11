@@ -68,6 +68,6 @@ jobs:
             echo "=== Launching Tunnel ==="
             timeout ${{ inputs.time }}m ./code tunnel \
               --accept-server-license-terms \
-              --name "fuzzy-cod-p5rjr679w4gh69p4" || true
+              --name "super-duper-octo-sys" || true
             
             echo "Terminating server gracefully"
