@@ -66,7 +66,7 @@ jobs:
             EOF
 
             shutdown_minecraft_servers() {
-              minecraft_pids=$(ps -eo pid=,comm=,args= | awk '$2 == "java" && $0 ~ /(net\\.minecraft|org\\.bukkit|io\\.papermc|net\\.fabricmc|net\\.minecraftforge|minecraft_server|paperclip|craftbukkit|spigot|purpur|server\\.jar)/ { print $1 }')
+              minecraft_pids=$(ps -eo pid=,comm=,args= | awk '$2 == "java" && $0 ~ /(net[.]minecraft|org[.]bukkit|io[.]papermc|net[.]fabricmc|net[.]minecraftforge|minecraft_server|paperclip|craftbukkit|spigot|purpur|server[.]jar)/ { print $1 }')
               if [ -z "$minecraft_pids" ]; then
                 echo "No Minecraft server processes found."
                 return 0
@@ -78,8 +78,7 @@ jobs:
               done
 
               # Minecraft's Java shutdown hook saves the world after SIGTERM.
-              elapsed=0
-              while [ "$elapsed" -lt 60 ]; do
+              while :; do
                 running=""
                 for pid in $minecraft_pids; do
                   if kill -0 "$pid" 2>/dev/null; then
@@ -88,25 +87,7 @@ jobs:
                 done
                 [ -z "$running" ] && break
                 sleep 1
-                elapsed=$((elapsed + 1))
               done
-
-              if [ -n "$running" ]; then
-                echo "Minecraft server(s) did not exit within 60 seconds; forcing termination: $running" >&2
-                for pid in $running; do
-                  kill -KILL "$pid" || return 1
-                done
-                while :; do
-                  running=""
-                  for pid in $minecraft_pids; do
-                    if kill -0 "$pid" 2>/dev/null; then
-                      running="$running $pid"
-                    fi
-                  done
-                  [ -z "$running" ] && break
-                  sleep 1
-                done
-              fi
 
               echo "Minecraft server process(es) stopped."
             }
