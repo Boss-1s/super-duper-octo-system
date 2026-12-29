@@ -22,7 +22,7 @@ jobs:
         with:
           repository: boss-1s/Eag-Server-Paper # <-- Replace with your private repo name
           token: ${{ secrets.PRIVATE_REPO_PAT }}
-          ref: "codespace-fuzzy-cod-p5rjr679w4gh69p4"
+          ref: "main"
           fetch-depth: 0
 
       # 2. Log in to GHCR using the PUBLIC repo's built-in token
@@ -84,7 +84,7 @@ jobs:
           if ! git diff-index --quiet HEAD --; then
             git commit -m "chore: post-job auto-save [skip ci]"
             AUTH_HEADER=$(printf "x-access-token:%s" "${{ secrets.PRIVATE_REPO_PAT }}" | base64 -w 0)
-            git -c http.extraheader="AUTHORIZATION: basic $AUTH_HEADER" push origin HEAD:codespace-fuzzy-cod-p5rjr679w4gh69p4
+            git -c http.extraheader="AUTHORIZATION: basic $AUTH_HEADER" push origin HEAD:main
           fi
 
       # Saves all binary/ignored files as a downloadable zip for 7 days
